@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SW중심대학사업단</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="header-left">
+                <div class="header-title">HALLYM UNIV</div>
+                <div class="header-subtitle">한림대학교</div>
+            </div>
+            <div class="header-right">
+                <div class="sitemap">사이트맵</div>
+                <button id="loginBtn" class="login-btn">로그인</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="navigation">
+        <ul class="nav-list">
+            <li>사업단소개</li>
+            <li>SW전공</li>
+            <li>SW기초</li>
+            <li>SW융합</li>
+            <li>SW전략협력</li>
+            <li>SW기획예산</li>
+            <li>커뮤니티</li>
+        </ul>
+    </nav>
+
+    <!-- Hero Banner -->
+    <div class="hero-banner">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <div class="hero-left">
+                    <p class="hero-subtitle">SW 인재양성 사업단과 함께하세요</p>
+                    <h1 class="hero-title">SW중심대학사업단</h1>
+                    <div class="hero-dots">
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                        <div class="dot active"></div>
+                        <div class="dot"></div>
+                    </div>
+                </div>
+                
+                <!-- Profile Card (hidden by default) -->
+                <div id="profileCard" class="profile-card" style="display: none;">
+                    <div class="profile-header">
+                        <div class="profile-avatar">
+                            <div class="avatar-circle">
+                                <div class="avatar-text">
+                                    <div>학림</div>
+                                    <div>BeCome</div>
+                                </div>
+                            </div>
+                            <div class="avatar-status"></div>
+                        </div>
+                        <div class="profile-info">
+                            <h3 id="profileName">강성진 (20205103)</h3>
+                        </div>
+                    </div>
+                    <button class="mypage-btn">
+                        <span>마이페이지</span>
+                        <span class="arrow">→</span>
+                    </button>
+                    <div class="mileage-section">
+                        <div class="mileage-content">
+                            <span class="mileage-label">마일리지</span>
+                            <span class="mileage-value">100점</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Icon Navigation -->
+    <div class="icon-navigation">
+        <div class="icon-nav-content">
+            <div class="icon-item">
+                <div class="icon-circle">○</div>
+                <span>캡스톤 디자인</span>
+            </div>
+            <div class="icon-item">
+                <div class="icon-circle">○</div>
+                <span>산학협력프로젝트</span>
+            </div>
+            <div class="icon-item">
+                <div class="icon-circle">○</div>
+                <span>온라인 신청</span>
+            </div>
+            <div class="icon-item">
+                <div class="icon-circle">○</div>
+                <span>취업 및 인턴쉽</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- 알림 설정 및 중요 일정 필터 버튼 -->
+        <div class="notification-controls">
+            <button id="notificationBtn" class="notification-btn" style="display: none;">알림 권한 허용</button>
+            <button id="importantFilterBtn" class="important-filter-btn" style="display: none;">중요 일정만 보기</button>
+        </div>
+        
+        <!-- Checkbox Section -->
+        <div class="checkbox-section">
+            <div class="checkbox-content">
+                <div class="checkbox-item" data-category="공지사항">
+                    <div class="checkbox red">
+                        <div class="checkbox-mark"></div>
+                    </div>
+                    <label>공지사항</label>
+                </div>
+                <div class="checkbox-item" data-category="사업단">
+                    <div class="checkbox yellow">
+                        <div class="checkbox-mark"></div>
+                    </div>
+                    <label>사업단</label>
+                </div>
+                <div class="checkbox-item" data-category="업무">
+                    <div class="checkbox blue">
+                        <div class="checkbox-mark"></div>
+                    </div>
+                    <label>업무</label>
+                </div>
+                <div class="checkbox-item" data-category="교육">
+                    <div class="checkbox purple">
+                        <div class="checkbox-mark"></div>
+                    </div>
+                    <label>교육</label>
+                </div>
+                <div class="checkbox-item personal" data-category="개인" style="display: none;">
+                    <div class="checkbox green">
+                        <div class="checkbox-mark"></div>
+                    </div>
+                    <label>개인</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Calendar -->
+        <div class="calendar-container">
+            <div class="calendar-header">
+                <button id="prevMonth" class="nav-btn">‹</button>
+                <div id="currentMonth" class="month-title">2025년 6월</div>
+                <button id="nextMonth" class="nav-btn">›</button>
+            </div>
+            <table class="calendar">
+                <thead>
+                    <tr>
+                        <th class="sunday">일요일</th>
+                        <th>월요일</th>
+                        <th>화요일</th>
+                        <th>수요일</th>
+                        <th>목요일</th>
+                        <th>금요일</th>
+                        <th>토요일</th>
+                    </tr>
+                </thead>
+                <tbody id="calendarBody">
+                    <!-- Calendar cells will be generated by JavaScript -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Footer Navigation -->
+        <div class="footer-navigation">
+            <button class="nav-tab active" data-category="공지사항">공지사항</button>
+            <button class="nav-tab" data-category="사업단">사업단소식</button>
+            <button class="nav-tab" data-category="업무">업무</button>
+            <button class="nav-tab" data-category="교육">교육</button>
+            <button class="nav-tab personal-tab" data-category="개인" style="display: none;">개인</button>
+        </div>
+
+        <!-- News List -->
+        <div id="newsList" class="news-list">
+            <!-- News items will be generated by JavaScript -->
+        </div>
+
+        <!-- Footer Bar -->
+        <div class="footer-bar"></div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>SW중심대학사업단</h2>
+                <p>로그인</p>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="studentId">학번</label>
+                    <input type="text" id="studentId" placeholder="학번을 입력하세요" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">비밀번호</label>
+                    <input type="password" id="password" placeholder="비밀번호를 입력하세요" required>
+                </div>
+                <button type="submit" class="submit-btn">로그인</button>
+            </form>
+            <div class="forgot-password">
+                <a href="#">비밀번호를 잊으셨나요?</a>
+            </div>
+            <button id="closeModal" class="close-btn">×</button>
+        </div>
+    </div>
+
+    <!-- 개인 일정 추가 모달 -->
+    <div id="addEventModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>개인 일정 추가</h2>
+                <p id="selectedDateText">2025년 6월 15일</p>
+            </div>
+            <form id="addEventForm">
+                <div class="form-group">
+                    <label for="eventTitle">일정 제목</label>
+                    <input type="text" id="eventTitle" placeholder="일정 제목을 입력하세요" required>
+                </div>
+                <div class="form-group">
+                    <label for="eventDescription">설명 (선택사항)</label>
+                    <textarea id="eventDescription" placeholder="일정 설명을 입력하세요" rows="3"></textarea>
+                </div>
+                <div class="form-group important-checkbox">
+                    <input type="checkbox" id="eventImportant">
+                    <label for="eventImportant">중요 일정으로 표시</label>
+                </div>
+                <div class="form-buttons">
+                    <button type="button" id="cancelAddEvent" class="cancel-btn">취소</button>
+                    <button type="submit" class="submit-btn">추가</button>
+                </div>
+            </form>
+            <button id="closeAddEventModal" class="close-btn">×</button>
+        </div>
+    </div>
+
+    <!-- 일정 상세 정보 모달 -->
+    <div id="eventDetailModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header-wrapper">
+                <div class="modal-header-bg"></div>
+                <div class="modal-header">
+                    <h2 id="eventDetailTitle">일정 제목</h2>
+                    <p id="eventDetailDate">2025년 6월 15일</p>
+                </div>
+                <button id="closeEventDetailModal" class="close-btn">×</button>
+            </div>
+            <div class="event-detail-content">
+                <div class="detail-section">
+                    <div class="detail-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                        </svg>
+                    </div>
+                    <div class="detail-content">
+                        <h3>설명</h3>
+                        <p id="eventDetailDescription">일정 설명</p>
+                    </div>
+                </div>
+                <div class="detail-section" id="eventDetailDeadline">
+                    <div class="detail-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <div class="detail-content">
+                        <h3>마감일</h3>
+                        <p>2025-06-20 <span class="deadline-coming">마감까지 7일 남음</span></p>
+                    </div>
+                </div>
+                <div class="detail-section" id="eventDetailApplySection">
+                    <div class="detail-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                        </svg>
+                    </div>
+                    <div class="detail-content">
+                        <h3>신청</h3>
+                        <a href="#" class="apply-link">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="16" height="16">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                            </svg>
+                            신청 페이지로 이동
+                        </a>
+                    </div>
+                </div>
+                <div class="detail-actions" id="eventDetailActions">
+                    <button id="toggleImportantBtn" class="action-btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="action-icon">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+                        </svg>
+                        중요 일정
+                    </button>
+                    <button id="toggleAppliedBtn" class="action-btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="action-icon">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                        </svg>
+                        신청 완료
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
